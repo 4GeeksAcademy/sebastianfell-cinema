@@ -1,26 +1,120 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
-  </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cine</title>
+</head>
+<body>
+  <pre id="sala"></pre>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
-        </div>
-      </section>
-    </main>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <script>
+    const filas = 8;
+    const columnas = 10;
+
+    // Crear la sala vacía
+    let sala = [];
+    for (let i = 0; i < filas; i++) {
+      let fila = [];
+      for (let j = 0; j < columnas; j++) {
+        fila.push(0);
+      }
+      sala.push(fila);
+    }
+
+
+    // Mostrar la sala
+    function mostrarSala(matriz) {
+      
+      // Crear el encabezado de columnas
+      let encabezado = "    ";
+      for (let c = 0; c < columnas; c++) {
+        encabezado = encabezado + c + " ";
+      }
+      let resultado = encabezado + "\n";
+
+      // Recorrer cada fila
+      for (let fila = 0; fila < filas; fila++) {
+        let lineaFila = " " + fila + "  ";
+
+        // Recorrer cada asiento de la fila
+        for (let col = 0; col < columnas; col++) {
+          if (matriz[fila][col] === 1) {
+            lineaFila = lineaFila + "X ";
+          } else {
+            lineaFila = lineaFila + "L ";
+          }
+        }
+
+        resultado = resultado + lineaFila + "\n";
+      }
+
+      document.getElementById("sala").textContent = resultado;
+    }
+  
+    function reservarAsiento(fila, columna) {
+    if (sala[fila][columna] === 1) {
+      console.log("El asiento ya está ocupado");
+      return false;
+    }
+    sala[fila][columna] = 1;
+    console.log("Asiento reservado con éxito");
+    return true;
+  }
+  
+// Contar asientos ocupados y disponibles
+function contarAsientos() {
+  let ocupados = 0;
+  let disponibles = 0;
+
+  for (let fila = 0; fila < filas; fila++) {
+    for (let col = 0; col < columnas; col++) {
+      if (sala[fila][col] === 1) {
+        ocupados = ocupados + 1;
+      } else {
+        disponibles = disponibles + 1;
+      }
+    }
+  }
+
+  console.log("Asientos ocupados: " + ocupados);
+  console.log("Asientos disponibles: " + disponibles);
+}
+
+// Buscar dos asientos libres contiguos
+function buscarContiguos() {
+
+  for (let fila = 0; fila < filas; fila++) {
+    for (let col = 0; col < columnas - 1; col++) {
+
+      // Verificar si el asiento actual y el siguiente están libres
+      if (sala[fila][col] === 0 && sala[fila][col + 1] === 0) {
+        console.log("Asientos contiguos encontrados en fila " + fila + ", columnas " + col + " y " + (col + 1));
+        return;
+      }
+
+    }
+  }
+
+  console.log("No hay asientos contiguos disponibles");
+}
+
+
+// PRUEBAS al final
+console.log("--- SALA VACÍA ---");
+mostrarSala(sala);
+contarAsientos();
+buscarContiguos();
+
+console.log("--- RESERVANDO ASIENTOS ---");
+reservarAsiento(2, 3);
+reservarAsiento(0, 0);
+reservarAsiento(5, 7);
+reservarAsiento(2, 3); // intento duplicado
+
+console.log("--- SALA ACTUALIZADA ---");
+mostrarSala(sala);
+contarAsientos();
+buscarContiguos();
+  
+  </script>
+</body>
 </html>
